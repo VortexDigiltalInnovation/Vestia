@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f1a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Vestia — AI Outfit Studio</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header><h1>Vestia</h1><p>Il tuo guardaroba intelligente, potenziato dall’AI</p><button type="button" id="themeToggle" aria-pressed="false">Modalità scura</button><button type="button" id="helpBtn">Guida</button></header>
+<main>
+<section class="card">
+<h2>Itinerario</h2>
+<div id="days"></div>
+<button id="addDay">+ Aggiungi giornata</button>
+</section>
+<section class="card">
+<h2>Guardaroba personalizzato</h2>
+<div class="grid">
+<label>Nome<input id="gName" placeholder="Es. Camicia bianca"></label>
+<label>Categoria<select id="gSlot"><option>top</option><option>mid</option><option>outer</option><option>bottom</option><option>shoes</option><option>accessory</option><option>bag</option></select></label>
+<label>CLO<input id="gClo" type="number" step="0.01" value="0.2"></label>
+<label>Formalità<input id="gFormality" type="number" min="1" max="5" value="2"></label>
+<label>Colore<input id="gColor" type="color" value="#2b3a4a"></label>
+</div>
+<button id="addGarment">+ Aggiungi capo</button>
+<button id="resetWardrobe">Ripristina esempio</button>
+<input id="wardrobeFile" type="file" accept=".json">
+<ul id="wardrobeList"></ul>
+</section>
+<section class="card">
+<h2>Parametri</h2>
+<label>Body shape
+<select id="bodyShape"><option>triangle</option><option>rectangle</option><option>inverted-triangle</option><option>oval</option></select></label>
+<label>Stagione cromatica
+<select id="colorSeason"><option value="">Nessuna</option><option>spring</option><option>summer</option><option>autumn</option><option>winter</option></select></label>
+<label>Sensibilità termica
+<select id="thermalSensitivity"><option value="-1">Freddoloso</option><option value="0" selected>Neutro</option><option value="1">Caldoroso</option></select></label>
+<label>Max capi<input id="maxItems" type="number" value="14"></label>
+<label>Max scarpe<input id="maxShoes" type="number" value="2"></label>
+<label>Max accessori<input id="maxAccessories" type="number" value="5"></label>
+<label class="chk"><input id="laundry" type="checkbox"> Lavanderia disponibile</label>
+  <button id="geoBtn">📍 Usa la mia posizione</button>
+  <button id="run">Genera outfit</button>
+<button id="exportPdf">Esporta PDF valigia</button>
+</section>
+<section class="card">
+<h2>Risultati</h2>
+<div id="results"></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.createElement('button');
+  btn.id = 'installBtn';
+  btn.textContent = 'Installa Vestia';
+  btn.style.marginTop = '10px';
+  document.querySelector('header').appendChild(btn);
+  btn.addEventListener('click', async () => {
+    btn.remove();
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  });
+});
+</script>
+<div id="onboarding" class="onboarding" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="ob-card">
+    <h2 id="obTitle">Benvenuto in Vestia</h2>
+    <p>Il tuo guardaroba intelligente, potenziato dall’AI.</p>
+    <ul class="ob-steps">
+      <li>Aggiungi i tuoi capi</li>
+      <li>Imposta preferenze e meteo</li>
+      <li>Genera outfit su misura</li>
+    </ul>
+    <button id="obStart">Inizia</button>
+  </div>
+</div>
+<script>
+const obKey='vestia.onboarding';
+const ob=document.getElementById('onboarding');
+if(!localStorage.getItem(obKey)){ ob.style.display='flex'; }
+document.getElementById('obStart').addEventListener('click',()=>{
+  ob.style.display='none';
+  localStorage.setItem(obKey,'done');
+});
+</script>
+<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-card">
+    <h3 id="tourTitle">Guida rapida</h3>
+    <div class="tour-progress-wrap"><div class="tour-progress"><div id="tourProgressBar" class="tour-progress-bar"></div></div><span id="tourPercent" class="tour-percent">0%</span></div>
+    <p id="tourText"></p>
+    <div class="tour-nav">
+      <button id="tourPrev">Indietro</button>
+      <button id="tourNext">Avanti</button>
+      <button id="tourSkip">Salta guida</button>
+    </div>
+  </div>
+</div>
+<script>
+const tourKey='vestia.tour';
+const tour=document.getElementById('tour');
+const steps=[
+ {sel:'#days', text:'Qui puoi pianificare i giorni del tuo itinerario.'},
+ {sel:'#gName', text:'Aggiungi i capi del tuo guardaroba personale.'},
+ {sel:'#bodyShape', text:'Imposta forma del corpo, colori e preferenze.'},
+ {sel:'#results', text:'Qui appaiono gli outfit generati dall’AI.'}
+];
+let tourIndex=parseInt(localStorage.getItem(tourKey+'_step')||'0');
+function showTourStep(){
+  const card=document.querySelector('.tour-card');
+  card.classList.add('step-out');
+  setTimeout(()=>{
+    const s=steps[tourIndex];
+    document.getElementById('tourText').textContent=s.text;
+    const pct=Math.round(((tourIndex+1)/steps.length)*100);
+    document.getElementById('tourProgressBar').style.width=pct+'%';
+    const el=document.getElementById('tourPercent');
+    let current=parseInt(el.textContent)||0;
+    const step=Math.max(1,Math.round((pct-current)/10));
+    const interval=setInterval(()=>{
+      current+=step;
+      if(current>=pct){current=pct;clearInterval(interval);}
+      el.textContent=current+'%';
+    },30);
+    localStorage.setItem(tourKey+'_step',String(tourIndex));
+    const el=document.querySelector(s.sel);
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.style.outline='3px solid #7c5cff'; }
+    card.classList.remove('step-out');
+    card.classList.add('step-in');
+    setTimeout(()=>card.classList.remove('step-in'),400);
+  },180);
+}
+if(!localStorage.getItem(tourKey)){
+  tour.style.display='flex'; showTourStep();
+}
+document.getElementById('tourNext').addEventListener('click',()=>{
+  tourIndex++;
+  if(tourIndex>=steps.length){ tour.style.display='none'; localStorage.setItem(tourKey,'done'); localStorage.removeItem(tourKey+'_step'); }
+  else showTourStep();
+});
+document.getElementById('tourSkip').addEventListener('click',()=>{ tour.style.display='none'; localStorage.setItem(tourKey,'done'); localStorage.removeItem(tourKey+'_step'); });
+document.getElementById('tourPrev').addEventListener('click',()=>{ if(tourIndex>0){tourIndex--; showTourStep();} });
+</script>
+<script>
+document.getElementById('helpBtn').addEventListener('click',()=>{
+  localStorage.removeItem('vestia.tour');
+  document.getElementById('tour').style.display='flex';
+  tourIndex=parseInt(localStorage.getItem(tourKey+'_step')||'0');
+  showTourStep();
+});
+</script>
+</body>
+</html>
