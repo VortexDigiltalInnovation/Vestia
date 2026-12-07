@@ -5,7 +5,7 @@ import { ProfileManager, StyleNLP, exportOutfitPDF } from './engine/js/vestia_pr
 import './engine/js/vestia_pwa.js';
 
 let wardrobe = JSON.parse(localStorage.getItem('vestia_wardrobe') || 'null') || [];
-if (!wardrobe.length) { const res = await fetch('./engine/vestia_sample-wardrobe.json'); wardrobe = await res.json(); localStorage.setItem('vestia_wardrobe', JSON.stringify(wardrobe)); }
+if (!wardrobe.length) { const res = await fetch('./engine/vestia_sample-wardrobe-test.json'); wardrobe = await res.json(); localStorage.setItem('vestia_wardrobe', JSON.stringify(wardrobe)); }
 
 const weatherService = new WeatherService();
 const profileManager = new ProfileManager();
@@ -169,7 +169,7 @@ document.getElementById('addGarment').onclick=()=>{
   w.push({id:'g'+Date.now(),name:document.getElementById('gName').value||'Nuovo capo',slot:document.getElementById('gSlot').value,layerOrder:1,clo:+document.getElementById('gClo').value||0.2,formality:+document.getElementById('gFormality').value||2,mobilityScore:3,wrinkleResistance:3,colorHex:document.getElementById('gColor').value||'#2B3A4A',reusable:true,washable:true,status:'available'});
   saveWardrobe(w);
 };
-document.getElementById('resetWardrobe').onclick=async()=>{const r=await fetch('./engine/vestia_sample-wardrobe.json');saveWardrobe(await r.json());};
+document.getElementById('resetWardrobe').onclick=async()=>{const r=await fetch('./engine/vestia_sample-wardrobe-test.json');saveWardrobe(await r.json());};
 renderWardrobe();
 
 document.getElementById('exportPdf').onclick=()=>{

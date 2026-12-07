@@ -1,4 +1,4 @@
-const CACHE = 'vestia-v1.4';
+const CACHE = 'vestia-v3.1-final';
 const ASSETS = [
   './','./index.html','./style.css','./app.js','./theme.js','./manifest.json',
   './engine/js/vestia_engine.js','./engine/js/vestia_weather-geo.js',
@@ -7,7 +7,7 @@ const ASSETS = [
   './engine/js/vestia_learning.js','./engine/js/vestia_generative.js',
   './engine/js/vestia_ml-bridge.js','./engine/js/vestia_onnx-hook.js',
   './engine/js/vestia_vision-embedding.js','./engine/js/vestia_vision-language.js',
-  './engine/vestia_sample-wardrobe.json'
+  './engine/vestia_sample-wardrobe-test.json'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

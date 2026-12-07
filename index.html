@@ -7,12 +7,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Vestia — AI Outfit Studio</title>
+<title>Vestia — AI Outfit Atelier</title>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
 <body>
-<header><h1>Vestia</h1><p>Il tuo guardaroba intelligente, potenziato dall’AI</p><button type="button" id="themeToggle" aria-pressed="false">Modalità scura</button><button type="button" id="helpBtn">Guida</button></header>
+<header><div class="collection-badge">Collezione Atelier N°1</div><h1>Vestia</h1><p>Curated wardrobe intelligence</p><button type="button" id="themeToggle" aria-pressed="false">Modalità scura</button><button type="button" id="helpBtn">Guida</button></header>
 <main>
 <section class="card">
 <h2>Itinerario</h2>
@@ -45,9 +45,22 @@
 <label>Max scarpe<input id="maxShoes" type="number" value="2"></label>
 <label>Max accessori<input id="maxAccessories" type="number" value="5"></label>
 <label class="chk"><input id="laundry" type="checkbox"> Lavanderia disponibile</label>
-  <button id="geoBtn">📍 Usa la mia posizione</button>
+  <button id="useLocation">📍 Usa la mia posizione</button>
   <button id="run">Genera outfit</button>
 <button id="exportPdf">Esporta PDF valigia</button>
+</section>
+<section class="card">
+<h2>Profilo di stile</h2>
+<div class="grid">
+<label>Nome profilo<input id="profileName" placeholder="Es. Ufficio"></label>
+<label>Stile<input id="styleInput" placeholder="Es. minimal, elegante"></label>
+<label>Peso termico<input id="wThermal" type="number" step="0.1" value="1"></label>
+<label>Peso stile<input id="wStyle" type="number" step="0.1" value="1"></label>
+<label>Peso colore<input id="wColor" type="number" step="0.1" value="1"></label>
+<label>Peso sostenibilità<input id="wSustainability" type="number" step="0.1" value="1"></label>
+</div>
+<button id="saveProfile">Salva profilo</button>
+<button id="loadProfile">Carica profilo</button>
 </section>
 <section class="card">
 <h2>Risultati</h2>
