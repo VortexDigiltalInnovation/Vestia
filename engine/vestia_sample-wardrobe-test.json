@@ -1,0 +1,272 @@
+[
+  {
+    "id": "t1",
+    "name": "Camicia bianca",
+    "slot": "top",
+    "layerOrder": 1,
+    "clo": 0.25,
+    "formality": 3,
+    "mobilityScore": 3,
+    "wrinkleResistance": 4,
+    "colorHex": "#FFFFFF",
+    "material": "cotton",
+    "texture": "smooth",
+    "styleTags": [
+      "minimal",
+      "smart-casual"
+    ],
+    "capsuleTags": [
+      "work",
+      "travel"
+    ],
+    "coverage": 3,
+    "practicality": 3,
+    "trendScore": 3,
+    "ease": "regular"
+  },
+  {
+    "id": "t2",
+    "name": "T-shirt nera",
+    "slot": "top",
+    "layerOrder": 1,
+    "clo": 0.15,
+    "formality": 1,
+    "mobilityScore": 4,
+    "wrinkleResistance": 4,
+    "colorHex": "#111111",
+    "material": "cotton",
+    "texture": "smooth",
+    "styleTags": [
+      "casual",
+      "street"
+    ],
+    "capsuleTags": [
+      "casual",
+      "travel"
+    ],
+    "coverage": 3,
+    "practicality": 4,
+    "trendScore": 4,
+    "ease": "regular"
+  },
+  {
+    "id": "t3",
+    "name": "Cardigan navy",
+    "slot": "mid",
+    "layerOrder": 2,
+    "clo": 0.25,
+    "formality": 3,
+    "mobilityScore": 4,
+    "colorHex": "#1F2A44",
+    "material": "wool",
+    "texture": "knit",
+    "styleTags": [
+      "smart-casual",
+      "minimal"
+    ],
+    "capsuleTags": [
+      "work",
+      "travel"
+    ],
+    "coverage": 4,
+    "practicality": 3,
+    "trendScore": 3,
+    "ease": "regular"
+  },
+  {
+    "id": "t4",
+    "name": "Giacca tecnica",
+    "slot": "outer",
+    "layerOrder": 3,
+    "clo": 0.38,
+    "formality": 3,
+    "mobilityScore": 4,
+    "wrinkleResistance": 4,
+    "waterResistance": 4,
+    "colorHex": "#4B5A5F",
+    "material": "nylon",
+    "texture": "matte",
+    "styleTags": [
+      "technical",
+      "minimal"
+    ],
+    "capsuleTags": [
+      "travel",
+      "rain"
+    ],
+    "coverage": 4,
+    "practicality": 5,
+    "trendScore": 4,
+    "ease": "regular"
+  },
+  {
+    "id": "t5",
+    "name": "Chino antracite",
+    "slot": "bottom",
+    "layerOrder": 4,
+    "clo": 0.22,
+    "formality": 3,
+    "mobilityScore": 4,
+    "colorHex": "#3A3F44",
+    "material": "cotton",
+    "texture": "smooth",
+    "styleTags": [
+      "smart-casual",
+      "minimal"
+    ],
+    "capsuleTags": [
+      "work",
+      "travel"
+    ],
+    "coverage": 4,
+    "practicality": 4,
+    "trendScore": 3,
+    "rise": "mid",
+    "ease": "regular"
+  },
+  {
+    "id": "t6",
+    "name": "Jeans scuri",
+    "slot": "bottom",
+    "layerOrder": 4,
+    "clo": 0.25,
+    "formality": 2,
+    "mobilityScore": 4,
+    "colorHex": "#22303F",
+    "material": "denim",
+    "texture": "denim",
+    "styleTags": [
+      "casual",
+      "street"
+    ],
+    "capsuleTags": [
+      "casual",
+      "travel"
+    ],
+    "coverage": 4,
+    "practicality": 4,
+    "trendScore": 4,
+    "rise": "mid",
+    "ease": "regular"
+  },
+  {
+    "id": "t7",
+    "name": "Sneaker pelle idrorepellenti",
+    "slot": "shoes",
+    "layerOrder": 5,
+    "clo": 0.1,
+    "formality": 2,
+    "mobilityScore": 5,
+    "waterResistance": 4,
+    "colorHex": "#2B2B2B",
+    "material": "leather",
+    "texture": "smooth",
+    "styleTags": [
+      "casual",
+      "minimal"
+    ],
+    "capsuleTags": [
+      "travel",
+      "rain"
+    ],
+    "coverage": 3,
+    "practicality": 5,
+    "trendScore": 4,
+    "ease": "regular"
+  },
+  {
+    "id": "t8",
+    "name": "Derby marroni",
+    "slot": "shoes",
+    "layerOrder": 5,
+    "clo": 0.1,
+    "formality": 4,
+    "mobilityScore": 3,
+    "waterResistance": 3,
+    "colorHex": "#5A3A22",
+    "material": "leather",
+    "texture": "smooth",
+    "styleTags": [
+      "smart-casual",
+      "classic"
+    ],
+    "capsuleTags": [
+      "work",
+      "evening"
+    ],
+    "coverage": 3,
+    "practicality": 3,
+    "trendScore": 3,
+    "ease": "regular"
+  },
+  {
+    "id": "t9",
+    "name": "Sciarpa lana grigia",
+    "slot": "accessory",
+    "type": "scarf",
+    "layerOrder": 6,
+    "clo": 0.08,
+    "formality": 3,
+    "mobilityScore": 4,
+    "colorHex": "#8A8A8A",
+    "material": "wool",
+    "texture": "knit",
+    "styleTags": [
+      "minimal"
+    ],
+    "capsuleTags": [
+      "travel",
+      "winter"
+    ],
+    "coverage": 4,
+    "practicality": 3,
+    "trendScore": 3
+  },
+  {
+    "id": "t10",
+    "name": "Cintura marrone",
+    "slot": "accessory",
+    "type": "belt",
+    "layerOrder": 6,
+    "clo": 0.0,
+    "formality": 4,
+    "mobilityScore": 4,
+    "colorHex": "#5C3B24",
+    "material": "leather",
+    "texture": "smooth",
+    "styleTags": [
+      "classic"
+    ],
+    "capsuleTags": [
+      "work",
+      "evening"
+    ],
+    "coverage": 3,
+    "practicality": 4,
+    "trendScore": 3
+  },
+  {
+    "id": "t11",
+    "name": "Zaino impermeabile",
+    "slot": "bag",
+    "layerOrder": 7,
+    "clo": 0.0,
+    "formality": 2,
+    "mobilityScore": 5,
+    "waterResistance": 4,
+    "colorHex": "#2A2A2A",
+    "material": "nylon",
+    "texture": "matte",
+    "styleTags": [
+      "technical",
+      "minimal"
+    ],
+    "capsuleTags": [
+      "travel",
+      "rain"
+    ],
+    "coverage": 3,
+    "practicality": 5,
+    "trendScore": 4
+  }
+]
